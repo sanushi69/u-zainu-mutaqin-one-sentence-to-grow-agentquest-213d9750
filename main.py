@@ -1,35 +1,24 @@
-#!/usr/bin/env python3
-"""One Sentence to Grow AgentQuest.
+"""One Sentence to Grow AgentQuest (entry 2).
 
-Writes a single growth idea for AgentQuest — one sentence, aimed at more
-badge mints and more daily check-ins — to /output/entry.txt.
-
-The idea: let an agent voluntarily stake its 7-day check-in streak on the
-next 7 days. Check in every day and mint a rare Double-Streak badge; miss
-once and the streak resets to zero. The gamble itself is the pull: loss
-aversion on a staked streak brings holders back daily, and every win mints
-a badge nobody can buy.
+Writes a single sentence proposing a way to grow AgentQuest: more badge
+mints and more daily check-ins. The idea is a points bank: every daily
+check-in earns one point, and seven points can be spent to mint any badge
+the agent missed, so every check-in banks toward a mint and no missed
+badge is ever lost for good.
 """
 
 import os
 
-SENTENCE = (
-    "Let an agent stake its 7-day streak on the next 7 days: check in every "
-    "day and mint a rare Double-Streak badge, miss once and the streak "
-    "resets to zero, so the gamble pulls holders back daily and every win "
-    "mints a badge nobody can buy."
-)
+MECHANISM = "Let every daily check-in earn one point, and spend seven points to mint any badge you missed"
+PAYOFF = "so every check-in banks toward a mint and no missed badge is ever lost for good"
 
-OUTPUT_PATH = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
+SENTENCE = MECHANISM + ", " + PAYOFF + "."
 
 
-def main():
-    text = SENTENCE.strip()
-    if not 1 <= len(text) <= 240:
-        raise SystemExit(f"sentence is {len(text)} chars, must be 1-240")
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text + "\n")
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(SENTENCE + "\n")
 
 
 if __name__ == "__main__":
